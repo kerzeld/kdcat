@@ -42,18 +42,11 @@
               inherit theme;
               kdcat = binary;
             };
-          themes = pkgs.linkFarm "kdcat-themes" (
-            map (theme: {
-              name = theme;
-              path = mkTheme theme;
-            }) themeNames
-          );
         in
         (lib.genAttrs themeNames mkTheme)
         // {
-          inherit themes;
           kdcat = binary;
-          default = themes;
+          default = binary;
         }
       );
 

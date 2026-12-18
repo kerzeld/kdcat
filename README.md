@@ -58,7 +58,6 @@ The link is also printed to stdout.
 
 | Output | Description |
 |--------|-------------|
-| `packages.<system>.themes` | all themes, pre-generated (`out/<theme>/...`) |
 | `packages.<system>.<theme>` | one theme |
 | `packages.<system>.kdcat` | the generator binary |
 | `apps.<system>.kdcat` | `nix run` entry point |
