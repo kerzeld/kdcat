@@ -2,8 +2,6 @@
   lib,
   stdenv,
   go,
-  makeWrapper,
-  xz,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -25,10 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
       ]);
   };
 
-  nativeBuildInputs = [
-    go
-    makeWrapper
-  ];
+  nativeBuildInputs = [ go ];
 
   buildPhase = ''
     runHook preBuild
@@ -42,8 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
     mkdir -p $out/bin
     cp kdcat $out/bin/
-    wrapProgram $out/bin/kdcat \
-      --prefix PATH : ${lib.makeBinPath [ xz ]}
     runHook postInstall
   '';
 
