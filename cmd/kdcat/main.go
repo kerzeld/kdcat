@@ -16,14 +16,15 @@ func main() {
 
 func run() error {
 	var (
-		themeFlag       = flag.String("theme", "", "generate one theme (default: all themes)")
-		allFlag         = flag.Bool("all", false, "generate all themes")
-		outFlag         = flag.String("out", "out", "output directory")
-		iconThemeFlag   = flag.String("icon-theme", "Gruvbox-Plus-Dark", "icon theme recorded in kdeglobals")
-		firefoxLinkFlag = flag.String("firefox-link", "", "generate the Firefox Color link for this theme")
-		userStylesFlag  = flag.String("userstyles", "", "generate userStyles.json for this theme")
-		manifestFlag    = flag.String("firefox-manifest", "", "generate the Firefox theme manifest for this theme")
-		listFlag        = flag.Bool("list", false, "list available themes")
+		themeFlag         = flag.String("theme", "", "generate one theme (default: all themes)")
+		allFlag           = flag.Bool("all", false, "generate all themes")
+		outFlag           = flag.String("out", "out", "output directory")
+		iconThemeFlag     = flag.String("icon-theme", "Gruvbox-Plus-Dark", "icon theme recorded in kdeglobals")
+		firefoxLinkFlag   = flag.String("firefox-link", "", "generate the Firefox Color link for this theme")
+		userStylesFlag    = flag.String("userstyles", "", "generate userStyles.json for this theme")
+		refreshUserStyles = flag.Bool("refresh-userstyles", false, "bypass the userstyles download cache")
+		manifestFlag      = flag.String("firefox-manifest", "", "generate the Firefox theme manifest for this theme")
+		listFlag          = flag.Bool("list", false, "list available themes")
 	)
 	flag.Parse()
 
@@ -50,7 +51,7 @@ func run() error {
 		if !ok {
 			return fmt.Errorf("unknown theme %q (available: %s)", *userStylesFlag, strings.Join(themeNames(), ", "))
 		}
-		if err := generateUserStyles(t, *outFlag, *iconThemeFlag); err != nil {
+		if err := generateUserStyles(t, *outFlag, *iconThemeFlag, *refreshUserStyles); err != nil {
 			return err
 		}
 		manual = true

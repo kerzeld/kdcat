@@ -234,3 +234,37 @@ func TestMsgpackInt(t *testing.T) {
 		}
 	}
 }
+
+func TestRenderString(t *testing.T) {
+	input := "{{=<% %>=}}\n{\"hex\":\"<%colors.base.hex%>\",\"keep\":\"{{ .Name }}\"}"
+	got, err := renderString(input, map[string]string{"colors.base.hex": "F285AA"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "{\"hex\":\"F285AA\",\"keep\":\"{{ .Name }}\"}"
+	if got != want {
+		t.Fatalf("got %q, want %q", got, want)
+	}
+	if _, err := renderString("{{nope}}", map[string]string{}); err == nil {
+		t.Fatal("unknown token did not fail")
+	}
+}
+
+func TestUserStylesCache(t *testing.T) {
+	root := t.TempDir()
+	cache := filepath.Join(root, ".cache", "userstyles-import.json")
+	if err := os.MkdirAll(filepath.Dir(cache), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	want := []byte(`[{"name":"cached"}]`)
+	if err := os.WriteFile(cache, want, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	got, err := userStylesData(root, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got, want) {
+		t.Fatalf("got %q, want %q", got, want)
+	}
+}

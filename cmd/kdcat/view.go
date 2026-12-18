@@ -13,13 +13,12 @@ type colorValue struct {
 }
 
 type themeView struct {
-	Name      string
-	Accent    string
-	Colors    map[string]colorValue
-	Whiskers  map[string]string
-	Opacity   string
-	OpacityN  string
-	IconTheme string
+	Name     string
+	Accent   string
+	Colors   map[string]colorValue
+	Whiskers map[string]string
+	Opacity  string
+	OpacityN string
 }
 
 func toColorValue(hex string) (colorValue, error) {

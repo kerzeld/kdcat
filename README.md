@@ -42,6 +42,9 @@ go run ./cmd/kdcat -firefox-link pink -out out
 # catppuccin/userstyles import; downloads the upstream export
 go run ./cmd/kdcat -userstyles pink -out out
 
+# force a fresh userstyles download instead of using the cache
+go run ./cmd/kdcat -userstyles pink -refresh-userstyles -out out
+
 # Firefox theme manifest
 go run ./cmd/kdcat -firefox-manifest pink -out out
 ```
@@ -59,7 +62,8 @@ The link is also printed to stdout.
 | `packages.<system>.<theme>` | one theme |
 | `packages.<system>.kdcat` | the generator binary |
 | `apps.<system>.kdcat` | `nix run` entry point |
-| `checks.<system>.generator` | `go test ./...` |
+| `checks.<system>.generator` | `go vet` + `go test ./...` |
+| `checks.<system>.gofmt` | Go files are formatted |
 | `checks.<system>.palettes` | committed palettes match generator output |
 | `devShells.<system>.default` | Go + xz |
 

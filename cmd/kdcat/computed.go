@@ -2,9 +2,9 @@ package main
 
 import "fmt"
 
-// buildComputedView mirrors src/computedView.ts from the TypeScript
-// implementation. Keep the expressions in the same order and with the same
-// mix weights; the generated files are compared byte-for-byte against it.
+// buildComputedView mirrors the previous TypeScript computed view. Keep the
+// expressions in the same order and with the same mix weights; the generated
+// files are compared byte-for-byte against it.
 func buildComputedView(view themeView) map[string]string {
 	c := view.Colors
 	accent := c["accent"].Color

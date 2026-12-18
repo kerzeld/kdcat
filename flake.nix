@@ -51,7 +51,7 @@
         in
         (lib.genAttrs themeNames mkTheme)
         // {
-          inherit binary themes;
+          inherit themes;
           kdcat = binary;
           default = themes;
         }
@@ -70,7 +70,14 @@
             cd source
             export CGO_ENABLED=0
             export GOCACHE="$TMPDIR/go-cache"
+            go vet ./...
             go test ./...
+            touch $out
+          '';
+
+          gofmt = pkgs.runCommand "kdcat-gofmt" { nativeBuildInputs = [ pkgs.go ]; } ''
+            cd ${src}
+            test -z "$(gofmt -l cmd/kdcat/*.go)"
             touch $out
           '';
 

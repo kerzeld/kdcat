@@ -12,7 +12,10 @@ import (
 	"time"
 )
 
-const userStylesURL = "https://github.com/catppuccin/userstyles/releases/download/all-userstyles-export/import.json"
+const (
+	userStylesURL = "https://github.com/catppuccin/userstyles/releases/download/all-userstyles-export/import.json"
+	userAgent     = "kdcat/2.0"
+)
 
 var userStyleLibraryImports = []string{
 	`@import "https://userstyles.catppuccin.com/lib/std/v1.less";`,
@@ -20,14 +23,22 @@ var userStyleLibraryImports = []string{
 	`@import url("https://userstyles.catppuccin.com/lib/lib.less");`,
 }
 
-func userStylesData(outRoot string) ([]byte, error) {
+func userStylesData(outRoot string, refresh bool) ([]byte, error) {
 	cachePath := filepath.Join(outRoot, ".cache", "userstyles-import.json")
-	if data, err := os.ReadFile(cachePath); err == nil {
-		return data, nil
+	if !refresh {
+		if data, err := os.ReadFile(cachePath); err == nil {
+			return data, nil
+		}
 	}
 
+	req, err := http.NewRequest(http.MethodGet, userStylesURL, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("User-Agent", userAgent)
+
 	client := &http.Client{Timeout: 90 * time.Second}
-	resp, err := client.Get(userStylesURL)
+	resp, err := client.Do(req)
 	if err != nil {
 		return nil, fmt.Errorf("fetch catppuccin/userstyles: %w", err)
 	}
@@ -48,12 +59,11 @@ func userStylesData(outRoot string) ([]byte, error) {
 	return data, nil
 }
 
-func generateUserStyles(t theme, outRoot, iconTheme string) error {
+func generateUserStyles(t theme, outRoot, iconTheme string, refresh bool) error {
 	view, err := buildThemeView(t)
 	if err != nil {
 		return err
 	}
-	view.IconTheme = iconTheme
 	tokens := tokenMap(view, iconTheme)
 
 	lessTemplate, err := templateFS.ReadFile("templates/stylus.less")
@@ -65,7 +75,7 @@ func generateUserStyles(t theme, outRoot, iconTheme string) error {
 		return fmt.Errorf("stylus.less: %w", err)
 	}
 
-	data, err := userStylesData(outRoot)
+	data, err := userStylesData(outRoot, refresh)
 	if err != nil {
 		return err
 	}

@@ -67,7 +67,6 @@ func renderTheme(name, outRoot, iconTheme string) error {
 	if err != nil {
 		return err
 	}
-	view.IconTheme = iconTheme
 	tokens := tokenMap(view, iconTheme)
 
 	destRoot := filepath.Join(outRoot, name)
@@ -130,7 +129,6 @@ func renderThemeFile(relPath, iconTheme string, t theme) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	view.IconTheme = iconTheme
 	data, err := templateFS.ReadFile("templates/" + relPath)
 	if err != nil {
 		return "", err
