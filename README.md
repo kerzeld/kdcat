@@ -47,12 +47,25 @@ go run ./cmd/kdcat -userstyles pink -refresh-userstyles -out out
 
 # Firefox theme manifest
 go run ./cmd/kdcat -firefox-manifest pink -out out
+
+# labelled swatch strip for previewing the palette (SVG)
+go run ./cmd/kdcat -sample-image pink -out out
 ```
 
 `-userstyles` caches the upstream export at
 `out/.cache/userstyles-import.json`, so repeated runs are offline-friendly.
 
+`-sample-image` writes `out/<theme>/sample.svg` (labelled swatch strip) and is
+preserved across regenerations like the other manual artifacts.
+
 The link is also printed to stdout.
+
+## Color spacing
+
+Themes are defined in OKLCH: `theme.Base` is the accent color, and neutral
+shades (`crust` … `text`) are spaced evenly by OKLCH lightness with chroma
+scaled from the base hue. Equal steps therefore look equally far apart, and
+the dark end no longer collapses. Accents stay Catppuccin Mocha values.
 
 ## Flake outputs
 

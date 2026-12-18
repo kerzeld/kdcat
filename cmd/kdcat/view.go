@@ -39,20 +39,9 @@ func buildThemeView(t theme) (themeView, error) {
 		colors[k] = v
 	}
 
-	for _, override := range t.Overrides {
-		for key, patch := range override.Overrides {
-			h, s, v := override.Base.H, override.Base.S, override.Base.V
-			if patch.H != nil {
-				h = *patch.H
-			}
-			if patch.S != nil {
-				s = *patch.S
-			}
-			if patch.V != nil {
-				v = *patch.V
-			}
-			colors[key] = newHSV(h, s, v).Hex()
-		}
+	colors[t.Accent] = newOKLCH(t.Base.L, t.Base.C, t.Base.H).Hex()
+	for key, hex := range neutralRamp(t.Base) {
+		colors[key] = hex
 	}
 
 	view := themeView{

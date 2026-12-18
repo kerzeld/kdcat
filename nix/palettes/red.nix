@@ -1,18 +1,18 @@
 # Generated from kdcat — do not edit directly.
 # Kerzeld palette (kdcat-red), for use in Nix modules.
 {
-  crust = "#292525";
-  mantle = "#302C2C";
-  base = "#383232";
-  surface0 = "#665C5C";
-  surface1 = "#736767";
-  surface2 = "#807373";
-  overlay0 = "#998A8A";
-  overlay1 = "#A69595";
-  overlay2 = "#B3A1A1";
-  subtext0 = "#D9C3C3";
-  subtext1 = "#E6CFCF";
-  text = "#F2DADA";
+  crust = "#2A2524";
+  mantle = "#3A3332";
+  base = "#4A4241";
+  surface0 = "#5B5150";
+  surface1 = "#6C6160";
+  surface2 = "#7E7170";
+  overlay0 = "#918281";
+  overlay1 = "#A49392";
+  overlay2 = "#B7A4A3";
+  subtext0 = "#CBB6B5";
+  subtext1 = "#DFC8C7";
+  text = "#F3DBDA";
 
   red = "#F28585";
   peach = "#fab387";

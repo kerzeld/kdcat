@@ -69,6 +69,7 @@ These are not part of the default pre-generated theme output:
 go run ./cmd/kdcat -firefox-link pink -out out      # needs xz; writes + prints the link
 go run ./cmd/kdcat -userstyles pink -out out        # downloads catppuccin/userstyles
 go run ./cmd/kdcat -firefox-manifest pink -out out  # writes firefox/manifest.json
+go run ./cmd/kdcat -sample-image pink -out out      # writes sample.svg swatch strip
 ```
 
 ## Applying themes to the nixos flake
@@ -82,7 +83,7 @@ changes.
 ## Conventions
 
 - Color tokens (e.g. `mSurface`, `mSurfaceVariant`) are mapped in the templates under `cmd/kdcat/templates/` to Catppuccin shade names (e.g. `base`, `mantle`, `surface0`).
-- HSV theme overrides live in `themes.go` (`baseHSVOverrides` controls per-shade saturation/value).
+- Theme colors are OKLCH throughout: each theme is an accent `oklch` base, the accent is emitted directly, and `neutralRamp` spreads `crust` … `text` evenly in OKLCH lightness with chroma scaled from the base. All color math, including the computed-view lightness/chroma tweaks, is OKLCH.
 - To change which Catppuccin shade a token maps to, edit the relevant template file — do NOT edit generated output in `out/` or in the nixos flake, as those are overwritten on regeneration.
 - Computed theme tokens live in `computed.go` and are exposed as `{{whiskers.<name>}}`.
 - `{{colors.<name>.hex}}` has the leading `#` stripped; `{{whiskers.<name>}}` values already include it. Add `#` manually for `colors.*`.

@@ -1,58 +1,41 @@
 package main
 
-type hsv struct {
-	H, S, V float64
-}
-
-// hsvPatch leaves nil fields at the base value, matching the TypeScript
-// object spread over `{...base, ...overrides[key]}`.
-type hsvPatch struct {
-	H, S, V *float64
-}
-
-type hsvOverride struct {
-	Base      hsv
-	Overrides map[string]hsvPatch
-}
-
 type theme struct {
-	Name      string
-	Accent    string
-	Overrides []hsvOverride
+	Name   string
+	Accent string
+	Base   oklch
 }
 
-func f(v float64) *float64 { return &v }
+var neutralSteps = []string{
+	"crust", "mantle", "base", "surface0", "surface1", "surface2",
+	"overlay0", "overlay1", "overlay2", "subtext0", "subtext1", "text",
+}
 
-func baseHSVOverrides() map[string]hsvPatch {
-	return map[string]hsvPatch{
-		"text":     {S: f(10), V: f(95)},
-		"subtext1": {S: f(10), V: f(90)},
-		"subtext0": {S: f(10), V: f(85)},
-		"overlay2": {S: f(10), V: f(70)},
-		"overlay1": {S: f(10), V: f(65)},
-		"overlay0": {S: f(10), V: f(60)},
-		"surface2": {S: f(10), V: f(50)},
-		"surface1": {S: f(10), V: f(45)},
-		"surface0": {S: f(10), V: f(40)},
-		"base":     {S: f(10), V: f(22)},
-		"mantle":   {S: f(10), V: f(19)},
-		"crust":    {S: f(10), V: f(16)},
+const (
+	neutralLo     = 0.2692
+	neutralHi     = 0.9102
+	neutralChroma = 0.2255
+)
+
+// neutralRamp spreads the neutral shades evenly across OKLCH lightness. The
+// tint follows the theme base hue, with chroma scaled to a low fraction of it.
+func neutralRamp(base oklch) map[string]string {
+	ramp := make(map[string]string, len(neutralSteps))
+	n := float64(len(neutralSteps) - 1)
+	for i, name := range neutralSteps {
+		L := neutralLo + (neutralHi-neutralLo)*float64(i)/n
+		ramp[name] = newOKLCH(L, neutralChroma*base.C*L, base.H).Hex()
 	}
-}
-
-func themeOverrides(accent string, base hsv) []hsvOverride {
-	overrides := baseHSVOverrides()
-	overrides[accent] = hsvPatch{}
-	return []hsvOverride{{Base: base, Overrides: overrides}}
+	return ramp
 }
 
 var themes = []theme{
-	{Name: "pink", Accent: "pink", Overrides: themeOverrides("pink", hsv{H: 340, S: 45, V: 95})},
-	{Name: "yellow", Accent: "yellow", Overrides: themeOverrides("yellow", hsv{H: 50, S: 45, V: 90})},
-	{Name: "orange", Accent: "peach", Overrides: themeOverrides("peach", hsv{H: 13, S: 45, V: 95})},
-	{Name: "lemon", Accent: "green", Overrides: themeOverrides("green", hsv{H: 70, S: 50, V: 95})},
-	{Name: "red", Accent: "red", Overrides: themeOverrides("red", hsv{H: 0, S: 45, V: 95})},
-	{Name: "green", Accent: "green", Overrides: themeOverrides("green", hsv{H: 120, S: 45, V: 95})},
+	{Name: "pink", Accent: "pink", Base: oklch{L: 0.745739, C: 0.138435, H: 359.3424}},
+	{Name: "yellow", Accent: "yellow", Base: oklch{L: 0.866297, C: 0.108651, H: 97.8177}},
+	{Name: "orange", Accent: "peach", Base: oklch{L: 0.775487, C: 0.107927, H: 36.5016}},
+	{Name: "lemon", Accent: "green", Base: oklch{L: 0.921687, C: 0.147919, H: 117.1589}},
+	{Name: "red", Accent: "red", Base: oklch{L: 0.736046, C: 0.133522, H: 20.8101}},
+	{Name: "green", Accent: "green", Base: oklch{L: 0.870605, C: 0.177752, H: 143.8608}},
 }
 
 func themeByName(name string) (theme, bool) {

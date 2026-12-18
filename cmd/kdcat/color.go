@@ -8,7 +8,7 @@ import (
 )
 
 // Color is an sRGB color with float channels (0..255) and alpha (0..1).
-// It is intentionally small: the templates only need parsing, HSV/HSL
+// It is intentionally small: the templates only need parsing, OKLCH
 // conversion, mixing, and the hex/hexa/rgb renderings used by the old
 // TypeScript pipeline.
 type Color struct {
@@ -88,137 +88,28 @@ func (c Color) Red() float64   { return c.R }
 func (c Color) Green() float64 { return c.G }
 func (c Color) Blue() float64  { return c.B }
 
-// HSL returns hue (0..360), saturation (0..100), and lightness (0..100).
-func (c Color) HSL() (float64, float64, float64) {
-	r, g, b := c.R/255, c.G/255, c.B/255
-	min := math.Min(r, math.Min(g, b))
-	max := math.Max(r, math.Max(g, b))
-	delta := max - min
-
-	var h float64
-	switch max {
-	case min:
-		h = 0
-	case r:
-		h = (g - b) / delta
-	case g:
-		h = 2 + (b-r)/delta
-	case b:
-		h = 4 + (r-g)/delta
-	}
-	h = math.Min(h*60, 360)
-	if h < 0 {
-		h += 360
-	}
-
-	l := (min + max) / 2
-	var s float64
-	switch {
-	case max == min:
-		s = 0
-	case l <= 0.5:
-		s = delta / (max + min)
-	default:
-		s = delta / (2 - max - min)
-	}
-	return h, s * 100, l * 100
-}
-
+// Lightness returns OKLCH lightness as a percentage (0..100).
 func (c Color) Lightness() float64 {
-	_, _, l := c.HSL()
-	return l
+	return c.OKLCH().L * 100
 }
 
-func (c Color) SaturationL() float64 {
-	_, s, _ := c.HSL()
-	return s
-}
-
-func hslToRGB(h, s, l float64) (float64, float64, float64) {
-	h /= 360
-	s /= 100
-	l /= 100
-
-	if s == 0 {
-		v := l * 255
-		return v, v, v
-	}
-
-	t2 := l * (1 + s)
-	if l >= 0.5 {
-		t2 = l + s - l*s
-	}
-	t1 := 2*l - t2
-
-	var rgb [3]float64
-	for i := 0; i < 3; i++ {
-		t3 := h + 1.0/3.0*-(float64(i)-1)
-		if t3 < 0 {
-			t3++
-		}
-		if t3 > 1 {
-			t3--
-		}
-		switch {
-		case 6*t3 < 1:
-			rgb[i] = t1 + (t2-t1)*6*t3
-		case 2*t3 < 1:
-			rgb[i] = t2
-		case 3*t3 < 2:
-			rgb[i] = t1 + (t2-t1)*(2.0/3.0-t3)*6
-		default:
-			rgb[i] = t1
-		}
-	}
-	return rgb[0] * 255, rgb[1] * 255, rgb[2] * 255
-}
-
-// WithLightness returns a copy with the HSL lightness replaced.
+// WithLightness returns a copy with the OKLCH lightness replaced (0..100),
+// keeping hue and clamping chroma into gamut so lightness stays exact.
 func (c Color) WithLightness(l float64) Color {
-	h, s, _ := c.HSL()
-	r, g, b := hslToRGB(h, s, clamp(l, 0, 100))
-	return Color{R: r, G: g, B: b, A: c.A}
+	o := c.OKLCH()
+	L := clamp(l, 0, 100) / 100
+	out := newOKLCH(L, math.Min(o.C, maxChroma(L, o.H)), o.H)
+	out.A = c.A
+	return out
 }
 
-// WithSaturationL returns a copy with the HSL saturation replaced.
+// WithSaturationL returns a copy with chroma set to a percentage of the
+// largest in-gamut chroma for its lightness and hue (0..100).
 func (c Color) WithSaturationL(s float64) Color {
-	h, _, l := c.HSL()
-	r, g, b := hslToRGB(h, clamp(s, 0, 100), l)
-	return Color{R: r, G: g, B: b, A: c.A}
-}
-
-func hsvToRGB(h, s, v float64) (float64, float64, float64) {
-	hh := h / 60
-	ss := s / 100
-	vv := v / 100
-
-	hi := int(math.Floor(hh)) % 6
-	f := hh - math.Floor(hh)
-
-	p := 255 * vv * (1 - ss)
-	q := 255 * vv * (1 - ss*f)
-	t := 255 * vv * (1 - ss*(1-f))
-	vv *= 255
-
-	switch hi {
-	case 0:
-		return vv, t, p
-	case 1:
-		return q, vv, p
-	case 2:
-		return p, vv, t
-	case 3:
-		return p, q, vv
-	case 4:
-		return t, p, vv
-	default:
-		return vv, p, q
-	}
-}
-
-func newHSV(h, s, v float64) Color {
-	r, g, b := hsvToRGB(h, s, v)
-	return Color{R: r, G: g, B: b, A: 1}
+	o := c.OKLCH()
+	out := newOKLCH(o.L, clamp(s, 0, 100)/100*maxChroma(o.L, o.H), o.H)
+	out.A = c.A
+	return out
 }
 
 // Mix blends fg over bg with fg weight `weight` (0..1), matching the `color`

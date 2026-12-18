@@ -40,8 +40,8 @@ func TestColorMath(t *testing.T) {
 	if got := c.Hex(); got != "#F285AA" {
 		t.Fatalf("round trip = %q", got)
 	}
-	if got := newHSV(340, 45, 95).Hex(); got != "#F285AA" {
-		t.Fatalf("hsv = %q", got)
+	if got := newOKLCH(0.745739, 0.138435, 359.3424).Hex(); got != "#F285AA" {
+		t.Fatalf("oklch = %q", got)
 	}
 	if got := Mix(c, Color{A: 1}, 0.58).Hex(); got != "#8C4D63" {
 		t.Fatalf("mix = %q", got)

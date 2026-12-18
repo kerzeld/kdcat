@@ -24,6 +24,7 @@ func run() error {
 		userStylesFlag    = flag.String("userstyles", "", "generate userStyles.json for this theme")
 		refreshUserStyles = flag.Bool("refresh-userstyles", false, "bypass the userstyles download cache")
 		manifestFlag      = flag.String("firefox-manifest", "", "generate the Firefox theme manifest for this theme")
+		sampleImageFlag   = flag.String("sample-image", "", "write a labelled swatch strip (SVG) for this theme")
 		listFlag          = flag.Bool("list", false, "list available themes")
 	)
 	flag.Parse()
@@ -62,6 +63,16 @@ func run() error {
 			return fmt.Errorf("unknown theme %q (available: %s)", *manifestFlag, strings.Join(themeNames(), ", "))
 		}
 		if err := generateFirefoxManifest(t, *outFlag); err != nil {
+			return err
+		}
+		manual = true
+	}
+	if *sampleImageFlag != "" {
+		t, ok := themeByName(*sampleImageFlag)
+		if !ok {
+			return fmt.Errorf("unknown theme %q (available: %s)", *sampleImageFlag, strings.Join(themeNames(), ", "))
+		}
+		if err := generateSampleImage(t, *outFlag); err != nil {
 			return err
 		}
 		manual = true

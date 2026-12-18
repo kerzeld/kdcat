@@ -74,6 +74,7 @@ func renderTheme(name, outRoot, iconTheme string) error {
 		"firefox/colors-link.txt",
 		"firefox/manifest.json",
 		"userStyles.json",
+		"sample.svg",
 	}
 	saved := map[string][]byte{}
 	for _, rel := range preserved {
