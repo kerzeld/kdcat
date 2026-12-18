@@ -71,6 +71,17 @@ func renderTheme(name, outRoot, iconTheme string) error {
 	tokens := tokenMap(view, iconTheme)
 
 	destRoot := filepath.Join(outRoot, name)
+	preserved := []string{
+		"firefox/colors-link.txt",
+		"firefox/manifest.json",
+		"userStyles.json",
+	}
+	saved := map[string][]byte{}
+	for _, rel := range preserved {
+		if data, err := os.ReadFile(filepath.Join(destRoot, rel)); err == nil {
+			saved[rel] = data
+		}
+	}
 	if err := os.RemoveAll(destRoot); err != nil {
 		return err
 	}
@@ -99,7 +110,19 @@ func renderTheme(name, outRoot, iconTheme string) error {
 		}
 		return os.WriteFile(dest, []byte(rendered), 0o644)
 	})
-	return err
+	if err != nil {
+		return err
+	}
+	for rel, data := range saved {
+		dest := filepath.Join(destRoot, rel)
+		if err := os.MkdirAll(filepath.Dir(dest), 0o755); err != nil {
+			return err
+		}
+		if err := os.WriteFile(dest, data, 0o644); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func renderThemeFile(relPath, iconTheme string, t theme) (string, error) {

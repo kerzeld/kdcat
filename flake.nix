@@ -28,15 +28,26 @@
             "result"
           ]);
       };
+      mkBinary = pkgs: pkgs.callPackage ./nix/binary.nix { };
     in
     {
       packages = forAllSystems (
         system:
         let
           pkgs = import nixpkgs { inherit system; };
-          binary = pkgs.callPackage ./nix/binary.nix { };
-          themes = pkgs.callPackage ./nix/themes.nix { };
-          mkTheme = theme: pkgs.callPackage ./nix/theme.nix { inherit theme; };
+          binary = mkBinary pkgs;
+          mkTheme =
+            theme:
+            pkgs.callPackage ./nix/theme.nix {
+              inherit theme;
+              kdcat = binary;
+            };
+          themes = pkgs.linkFarm "kdcat-themes" (
+            map (theme: {
+              name = theme;
+              path = mkTheme theme;
+            }) themeNames
+          );
         in
         (lib.genAttrs themeNames mkTheme)
         // {
@@ -50,7 +61,7 @@
         system:
         let
           pkgs = import nixpkgs { inherit system; };
-          binary = pkgs.callPackage ./nix/binary.nix { };
+          binary = mkBinary pkgs;
         in
         {
           generator = pkgs.runCommand "kdcat-tests" { nativeBuildInputs = [ pkgs.go ]; } ''
@@ -98,6 +109,7 @@
 
       lib = {
         inherit palettes themeNames;
+        inherit mkBinary;
         # Use the caller's package set so consumers do not pull a second nixpkgs.
         mkTheme =
           {
@@ -105,9 +117,10 @@
             theme,
             iconTheme ? "Gruvbox-Plus-Dark",
           }:
-          pkgs.callPackage ./nix/theme.nix { inherit theme iconTheme; };
-
-        mkBinary = pkgs: pkgs.callPackage ./nix/binary.nix { };
+          pkgs.callPackage ./nix/theme.nix {
+            inherit theme iconTheme;
+            kdcat = mkBinary pkgs;
+          };
       };
     };
 }

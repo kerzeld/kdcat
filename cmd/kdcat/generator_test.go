@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -156,5 +157,80 @@ func TestRenderDeterministic(t *testing.T) {
 	}
 	for rel := range files {
 		t.Fatalf("missing file %s in second run", rel)
+	}
+}
+
+func TestRenderPreservesManualArtifacts(t *testing.T) {
+	root := t.TempDir()
+	if err := renderTheme("pink", root, "Test-Icons"); err != nil {
+		t.Fatal(err)
+	}
+	for rel, content := range map[string]string{
+		"firefox/colors-link.txt": "link",
+		"firefox/manifest.json":   "{}",
+		"userStyles.json":         "[]",
+	} {
+		path := filepath.Join(root, "pink", rel)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := renderTheme("pink", root, "Test-Icons"); err != nil {
+		t.Fatal(err)
+	}
+	for rel, want := range map[string]string{
+		"firefox/colors-link.txt": "link",
+		"firefox/manifest.json":   "{}",
+		"userStyles.json":         "[]",
+	} {
+		got, err := os.ReadFile(filepath.Join(root, "pink", rel))
+		if err != nil {
+			t.Fatalf("%s: %v", rel, err)
+		}
+		if string(got) != want {
+			t.Fatalf("%s = %q", rel, got)
+		}
+	}
+}
+
+func TestFirefoxMsgpack(t *testing.T) {
+	th, _ := themeByName("pink")
+	view, err := buildThemeView(th)
+	if err != nil {
+		t.Fatal(err)
+	}
+	data := firefoxMsgpack(view)
+	if len(data) == 0 || data[0] != 0x82 {
+		t.Fatalf("unexpected map header: %x", data[:1])
+	}
+	for _, want := range [][]byte{[]byte("name"), []byte("colors"), []byte("kdcat-pink")} {
+		if !bytes.Contains(data, want) {
+			t.Fatalf("payload missing %q", want)
+		}
+	}
+	if !bytes.Equal(data, firefoxMsgpack(view)) {
+		t.Fatal("msgpack output is not deterministic")
+	}
+}
+
+func TestMsgpackInt(t *testing.T) {
+	for _, tc := range []struct {
+		value int
+		want  []byte
+	}{
+		{0, []byte{0x00}},
+		{127, []byte{0x7f}},
+		{128, []byte{0xcc, 0x80}},
+		{255, []byte{0xcc, 0xff}},
+		{256, []byte{0xcd, 0x01, 0x00}},
+	} {
+		var buf bytes.Buffer
+		writeMsgpackInt(&buf, tc.value)
+		if !bytes.Equal(buf.Bytes(), tc.want) {
+			t.Fatalf("%d = %x, want %x", tc.value, buf.Bytes(), tc.want)
+		}
 	}
 }

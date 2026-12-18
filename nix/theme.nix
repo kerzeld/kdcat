@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  go,
+  kdcat,
   theme ? "pink",
   iconTheme ? "Gruvbox-Plus-Dark",
 }:
@@ -10,29 +10,13 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "kdcat-${theme}";
   version = "2.0.0";
 
-  src = lib.cleanSourceWith {
-    src = ../.;
-    filter =
-      path: _type:
-      let
-        base = baseNameOf (toString path);
-      in
-      !(builtins.elem base [
-        ".git"
-        "node_modules"
-        "out"
-        "result"
-      ]);
-  };
+  nativeBuildInputs = [ kdcat ];
 
-  nativeBuildInputs = [ go ];
+  dontUnpack = true;
 
   buildPhase = ''
     runHook preBuild
-    export CGO_ENABLED=0
-    export GOCACHE="$TMPDIR/go-cache"
-    go build -trimpath -buildvcs=false -o kdcat ./cmd/kdcat
-    ./kdcat \
+    kdcat \
       -theme ${lib.escapeShellArg theme} \
       -icon-theme ${lib.escapeShellArg iconTheme} \
       -out out
