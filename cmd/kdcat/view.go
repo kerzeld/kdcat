@@ -57,7 +57,7 @@ func buildThemeView(t theme) (themeView, error) {
 	}
 
 	view := themeView{
-		Name:     "catppuccin-kerzeld-" + t.Name,
+		Name:     "kdcat-" + t.Name,
 		Accent:   t.Accent,
 		Colors:   make(map[string]colorValue, len(colors)+1),
 		Opacity:  "0.9",

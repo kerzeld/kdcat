@@ -1,5 +1,5 @@
 # Generated from kdcat — do not edit directly.
-# Kerzeld palette (catppuccin-kerzeld-orange), for use in Nix modules.
+# Kerzeld palette (kdcat-orange), for use in Nix modules.
 {
   crust = "#292625";
   mantle = "#302D2C";

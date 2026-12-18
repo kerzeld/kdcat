@@ -71,6 +71,12 @@ func renderTheme(name, outRoot, iconTheme string) error {
 	tokens := tokenMap(view, iconTheme)
 
 	destRoot := filepath.Join(outRoot, name)
+	if err := os.RemoveAll(destRoot); err != nil {
+		return err
+	}
+	if err := os.MkdirAll(destRoot, 0o755); err != nil {
+		return err
+	}
 	err = fs.WalkDir(templateFS, "templates", func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err

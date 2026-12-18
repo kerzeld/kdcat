@@ -2,7 +2,8 @@
 
 > Originally named `catppuccin-overrides`. The palettes are Catppuccin
 > Mocha-derived; the Kerzeld overrides and the generator are maintained here.
-> Generated theme names still use the `catppuccin-kerzeld-*` prefix.
+> Generated theme names use the `kdcat-*` prefix (`kdcat-pink`,
+> `kdcat-pink-glassy`).
 
 Catppuccin themes are among the most accessible and easiest to customize themes available. So here are some overrides for my own styles.
 
@@ -45,6 +46,9 @@ go run ./cmd/kdcat -userstyles pink -out out
 go run ./cmd/kdcat -firefox-manifest pink -out out
 ```
 
+`-userstyles` caches the upstream export at
+`out/.cache/userstyles-import.json`, so repeated runs are offline-friendly.
+
 The link is also printed to stdout.
 
 ## Flake outputs
@@ -55,6 +59,9 @@ The link is also printed to stdout.
 | `packages.<system>.<theme>` | one theme |
 | `packages.<system>.kdcat` | the generator binary |
 | `apps.<system>.kdcat` | `nix run` entry point |
+| `checks.<system>.generator` | `go test ./...` |
+| `checks.<system>.palettes` | committed palettes match generator output |
+| `devShells.<system>.default` | Go + xz |
 
 The nixos flake consumes `lib.mkTheme` for the per-theme package and
 `lib.palettes` for eval-time colors.
