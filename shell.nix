@@ -4,7 +4,7 @@
 
 pkgs.mkShell {
   packages = [
-    pkgs.nodejs-slim_24
-    pkgs.pnpm
+    pkgs.go
+    pkgs.xz
   ];
 }

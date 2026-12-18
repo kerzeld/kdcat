@@ -1,0 +1,170 @@
+[ColorEffects:Disabled]
+ChangeSelectionColor=false
+Color={{colors.base.rgb}}
+ColorAmount=0.30000000000000004
+ColorEffect=2
+ContrastAmount=0.1
+ContrastEffect=0
+Enable=false
+IntensityAmount=-1
+IntensityEffect=0
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=true
+Color={{colors.base.rgb}}
+ColorAmount=0.5
+ColorEffect=3
+ContrastAmount=0
+ContrastEffect=0
+Enable=false
+IntensityAmount=0
+IntensityEffect=0
+
+[Colors:Button]
+BackgroundAlternate={{colors.accent.rgb}}
+BackgroundNormal={{colors.surface0.rgb}}
+DecorationFocus={{colors.accent.rgb}}
+DecorationHover={{colors.surface0.rgb}}
+ForegroundActive={{colors.peach.rgb}}
+ForegroundInactive={{colors.subtext0.rgb}}
+ForegroundLink={{colors.accent.rgb}}
+ForegroundNegative={{colors.red.rgb}}
+ForegroundNeutral={{colors.yellow.rgb}}
+ForegroundNormal={{colors.text.rgb}}
+ForegroundPositive={{colors.green.rgb}}
+ForegroundVisited={{colors.mauve.rgb}}
+
+[Colors:Complementary]
+BackgroundAlternate={{colors.crust.rgb}}
+BackgroundNormal={{colors.mantle.rgb}}
+DecorationFocus={{colors.accent.rgb}}
+DecorationHover={{colors.surface0.rgb}}
+ForegroundActive={{colors.peach.rgb}}
+ForegroundInactive={{colors.subtext0.rgb}}
+ForegroundLink={{colors.accent.rgb}}
+ForegroundNegative={{colors.red.rgb}}
+ForegroundNeutral={{colors.yellow.rgb}}
+ForegroundNormal={{colors.text.rgb}}
+ForegroundPositive={{colors.green.rgb}}
+ForegroundVisited={{colors.mauve.rgb}}
+
+[Colors:Header]
+BackgroundAlternate={{colors.crust.rgb}}
+BackgroundNormal={{colors.mantle.rgb}}
+DecorationFocus={{colors.accent.rgb}}
+DecorationHover={{colors.surface0.rgb}}
+ForegroundActive={{colors.peach.rgb}}
+ForegroundInactive={{colors.subtext0.rgb}}
+ForegroundLink={{colors.accent.rgb}}
+ForegroundNegative={{colors.red.rgb}}
+ForegroundNeutral={{colors.yellow.rgb}}
+ForegroundNormal={{colors.text.rgb}}
+ForegroundPositive={{colors.green.rgb}}
+ForegroundVisited={{colors.mauve.rgb}}
+
+[Colors:Selection]
+BackgroundAlternate={{colors.accent.rgb}}
+BackgroundNormal={{colors.accent.rgb}}
+DecorationFocus={{colors.accent.rgb}}
+DecorationHover={{colors.surface0.rgb}}
+ForegroundActive={{colors.peach.rgb}}
+ForegroundInactive={{colors.mantle.rgb}}
+ForegroundLink={{colors.accent.rgb}}
+ForegroundNegative={{colors.red.rgb}}
+ForegroundNeutral={{colors.yellow.rgb}}
+ForegroundNormal={{colors.crust.rgb}}
+ForegroundPositive={{colors.green.rgb}}
+ForegroundVisited={{colors.mauve.rgb}}
+
+[Colors:Tooltip]
+BackgroundAlternate={{colors.mantle.rgb}}
+BackgroundNormal={{colors.base.rgb}}
+DecorationFocus={{colors.accent.rgb}}
+DecorationHover={{colors.surface0.rgb}}
+ForegroundActive={{colors.peach.rgb}}
+ForegroundInactive={{colors.subtext0.rgb}}
+ForegroundLink={{colors.accent.rgb}}
+ForegroundNegative={{colors.red.rgb}}
+ForegroundNeutral={{colors.yellow.rgb}}
+ForegroundNormal={{colors.text.rgb}}
+ForegroundPositive={{colors.green.rgb}}
+ForegroundVisited={{colors.mauve.rgb}}
+
+[Colors:View]
+BackgroundAlternate={{colors.mantle.rgb}}
+BackgroundNormal={{colors.base.rgb}}
+DecorationFocus={{colors.accent.rgb}}
+DecorationHover={{colors.surface0.rgb}}
+ForegroundActive={{colors.peach.rgb}}
+ForegroundInactive={{colors.subtext0.rgb}}
+ForegroundLink={{colors.accent.rgb}}
+ForegroundNegative={{colors.red.rgb}}
+ForegroundNeutral={{colors.yellow.rgb}}
+ForegroundNormal={{colors.text.rgb}}
+ForegroundPositive={{colors.green.rgb}}
+ForegroundVisited={{colors.mauve.rgb}}
+
+[Colors:Window]
+BackgroundAlternate={{colors.crust.rgb}}
+BackgroundNormal={{colors.mantle.rgb}}
+DecorationFocus={{colors.accent.rgb}}
+DecorationHover={{colors.surface0.rgb}}
+ForegroundActive={{colors.peach.rgb}}
+ForegroundInactive={{colors.subtext0.rgb}}
+ForegroundLink={{colors.accent.rgb}}
+ForegroundNegative={{colors.red.rgb}}
+ForegroundNeutral={{colors.yellow.rgb}}
+ForegroundNormal={{colors.text.rgb}}
+ForegroundPositive={{colors.green.rgb}}
+ForegroundVisited={{colors.mauve.rgb}}
+
+[General]
+ColorScheme=kerzeld
+ColorSchemeHash=3ef1c8cb8f38d36f6bde4e4e6a4581f612126185
+LastUsedCustomAccentColor=55,52,50
+UseSystemBell=true
+XftAntialias=true
+XftHintStyle=hintslight
+XftSubPixel=rgb
+
+[Icons]
+Theme={{iconTheme}}
+
+[KDE]
+LookAndFeelPackage=org.kde.breezedark.desktop
+ShowDeleteCommand=false
+contrast=4
+frameContrast=0.2
+widgetStyle=Breeze
+
+[KFileDialog Settings]
+Allow Expansion=false
+Automatically select filename extension=true
+Breadcrumb Navigation=false
+Decoration position=2
+Show Full Path=false
+Show Inline Previews=true
+Show Preview=false
+Show Speedbar=true
+Show hidden files=false
+Sort by=Name
+Sort directories first=true
+Sort hidden files last=false
+Sort reversed=false
+Speedbar Width=140
+View Style=DetailTree
+
+[KShortcutsDialog Settings]
+Dialog Size=600,480
+
+[PreviewSettings]
+EnableRemoteFolderThumbnail=false
+MaximumRemoteSize=0
+
+[WM]
+activeBackground={{colors.base.rgb}}
+activeBlend={{colors.text.rgb}}
+activeForeground={{colors.text.rgb}}
+inactiveBackground={{colors.crust.rgb}}
+inactiveBlend={{colors.subtext0.rgb}}
+inactiveForeground={{colors.subtext0.rgb}}

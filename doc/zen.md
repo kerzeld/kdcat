@@ -1,6 +1,6 @@
 # Zen Browser
 
-`templates/zen-browser/` produces the Zen theme consumed by the nixos flake
+`cmd/kdcat/templates/zen-browser/` produces the Zen theme consumed by the nixos flake
 (`modules/home-manager/apps/zen-browser/dotfiles/`): fully generated
 `userChrome.css` and `userContent.css`, plus `zen-theme.css` with the
 `--kerzeld-*` custom properties the transparency layer imports.
@@ -46,5 +46,5 @@ layer, so it no longer depends on Noctalia at runtime.
 | `tertiary` | `teal` |
 | `error` | `red` |
 
-To retarget a color, edit the role→shade tokens in `templates/zen-browser/`,
-regenerate, then copy with `./update-themes.sh pink` from the nixos flake.
+To retarget a color, edit the role→shade tokens in `cmd/kdcat/templates/zen-browser/`,
+regenerate with `go run ./cmd/kdcat -all -out out`.

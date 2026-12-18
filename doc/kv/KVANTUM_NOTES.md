@@ -4,15 +4,14 @@ Everything learned while theming KvLibadwaitaDark for Kvantum.
 
 ## Pipeline
 
-- Templates: `templates/whiskers/KvLibadwaita-kerzeld/` and
-  `templates/whiskers/KvArcDark-kerzeld/` (mustache; no Tera/whiskers CLI
-  anymore).
-- Computed palette tokens are produced in `src/computedView.ts` under the
+- Templates: `cmd/kdcat/templates/kvantum/libadwaita-kdcat/` (mustache; no Tera/
+  whiskers CLI anymore).
+- Computed palette tokens are produced in `computed.go` under the
   `// KvLibadwaita computed colors` section and exposed as `{{whiskers.<name>}}`.
   The `whiskers` view is merged into the render context for **all** templates,
   so non-Kvantum templates can use these tokens too.
-- Theme generation: `nix-shell --run "node src/index.ts pink"` → `out/pink/`.
-- Copy into the flake: `./update-themes.sh pink` (in the nixos repo).
+- Theme generation: `go run ./cmd/kdcat -theme pink -out out` → `out/pink/`
+  (or `nix build .#pink`).
 
 ## How Kvantum draws a widget
 
@@ -53,7 +52,7 @@ Fix (applied):
   is also collapsed onto `kv_input_border_focus` so the ring reads as one
   clean accent line.
 
-New tokens (`src/whiskersView.ts`):
+New tokens (`computed.go`):
 
 | token | value | purpose |
 |---|---|---|

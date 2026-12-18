@@ -1,62 +1,78 @@
-# catppuccin-overrides
+# kdcat
+
+> Originally named `catppuccin-overrides`. The palettes are Catppuccin
+> Mocha-derived; the Kerzeld overrides and the generator are maintained here.
+> Generated theme names still use the `catppuccin-kerzeld-*` prefix.
 
 Catppuccin themes are among the most accessible and easiest to customize themes available. So here are some overrides for my own styles.
 
-Generates theme files for: Zed, Plasma, Konsole, GTK 3/4, Firefox, Ghostty, oh-my-posh, Noctalia, Kvantum (KvLibadwaita / KvArcDark), niri, rmpc, Zen Browser and Stylus (catppuccin/userstyles).
+Generates theme files for: Zed, GTK 3/4, Firefox, Ghostty, oh-my-posh, Noctalia, Kvantum (KvLibadwaita), niri, rmpc, Zen Browser, kdeglobals, Trolltech.conf and Stylus (catppuccin/userstyles).
+
+The generator is a Go program with **no dependencies outside the standard library**. The Firefox Color link is the only feature that needs an external tool (`xz`).
 
 ## Usage
 
-Enter the dev shell with `nix-shell`, then run the generator with a theme name:
+Generate every theme (the default):
 
 ```sh
-nix-shell
-node src/index.ts pink
+go run ./cmd/kdcat -all -out out
+# or
+nix run .#kdcat -- -all -out out
 ```
 
-Output is written to `out/<color>/`.
+Generate one theme:
 
-Available themes: `pink`, `yellow`, `orange`, `green`, `lemon`, `red`.
+```sh
+go run ./cmd/kdcat -theme pink -out out
+```
 
-### Flags
+Output is written to `out/<theme>/`.
 
-`--firefoxTheme`\
-Also write a Firefox theme manifest to `out/<color>/firefox/manifest.json`.
+Available themes: `pink`, `yellow`, `orange`, `green`, `lemon`, `red` (`-list` prints them).
 
-`--release`\
-Generate every available theme (into `out/<color>/` for each).
+### Manual artifacts
 
-`--link`\
-Symlink some of the generated files to their predefined config paths. Only
-works when a single theme is specified.
+These are intentionally not part of the pre-generated theme output:
 
-## Applying themes
+```sh
+# Firefox Color link; needs `xz` in PATH
+go run ./cmd/kdcat -firefox-link pink -out out
 
-From the nixos flake (which consumes this repo), run `./update-themes.sh pink`
-to copy the generated files into the flake's dotfiles.
+# catppuccin/userstyles import; downloads the upstream export
+go run ./cmd/kdcat -userstyles pink -out out
 
-### Stylus (catppuccin/userstyles)
+# Firefox theme manifest
+go run ./cmd/kdcat -firefox-manifest pink -out out
+```
 
-Each run also writes `out/<color>/userStyles.json`: the
-[catppuccin/userstyles](https://github.com/catppuccin/userstyles) export with the
-shared Less library replaced by this palette (`templates/stylus.less`) and the
-accent pinned to the theme. Import it in Stylus via **Import** (or drop it into
-Stylus' backup folder). This step downloads ~2.6 MB from GitHub, so it is skipped
-with a warning when offline.
+The link is also printed to stdout.
+
+## Flake outputs
+
+| Output | Description |
+|--------|-------------|
+| `packages.<system>.themes` | all themes, pre-generated (`out/<theme>/...`) |
+| `packages.<system>.<theme>` | one theme |
+| `packages.<system>.kdcat` | the generator binary |
+| `apps.<system>.kdcat` | `nix run` entry point |
+
+The nixos flake consumes `lib.mkTheme` for the per-theme package and
+`lib.palettes` for eval-time colors.
 
 ## Layout
 
 ```
-src/          colors, HSV overrides, generators
-templates/    mustache templates per target (all targets, incl. whiskers/)
-out/          generated output per color
-doc/          per-target notes
+*.go            generator, color math, computed view, renderer
+cmd/kdcat/templates/  mustache-style templates per target (embedded)
+nix/            per-theme and binary derivations, eval-time palettes
+out/            generated output per theme
+doc/            per-target notes
 ```
 
 ## Development
 
 ```sh
-pnpm install
-pnpm typecheck
-pnpm lint
-pnpm format
+go build ./...
+gofmt -w *.go
+./scripts/update-palettes.sh
 ```

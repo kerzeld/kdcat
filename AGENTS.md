@@ -10,17 +10,18 @@ Guidance for AI agents working in this repository.
 
 ## Repository structure
 
-This repo generates themed overrides (Zed, Plasma, GTK, Firefox, Ghostty, oh-my-posh, noctalia, rmpc, niri, Zen) from Catppuccin color palettes.
+This repo generates themed overrides (Zed, GTK, Firefox, Ghostty, oh-my-posh, noctalia, rmpc, niri, Zen, Kvantum, kdeglobals, Trolltech.conf) from Catppuccin color palettes. It is a Go program with no dependencies outside the standard library. It was originally named `catppuccin-overrides`.
 
 ```
-src/                Source: color palettes (colors.ts), HSV theme overrides (themes.ts), generators
-templates/          Mustache templates per target (noctalia/, plasma/, gtk/, firefox/, ghostty/, whiskers/, rmpc/, niri/, zen-browser/)
+cmd/kdcat/  Go generator, color math, computed view, renderer, Firefox/userstyles helpers
+cmd/kdcat/templates/  Mustache-style templates per target (embedded)
 out/                Generated output per color (out/pink, out/yellow, ...)
-doc/                Per-target notes (firefox.md, plasma.md, kv/KVANTUM_NOTES.md)
-update-themes.sh    (in the nixos repo) copies generated files from out/ into the nixos flake dotfiles
+doc/                Per-target notes (firefox.md, kv/KVANTUM_NOTES.md)
+flake.nix           Flake outputs: per-theme packages, all-themes package, generator binary, lib.palettes
+nix/                Derivations and the palettes consumed by Nix modules
 ```
 
-All templates are rendered with mustache, including the `whiskers/` ones (Zed, Kvantum). There is no Tera/whiskers-CLI step.
+Templates use simple `{{a.b}}` variables. `template.omp.json` switches delimiters to `<% %>` on its first line so its own Go-template expressions stay untouched.
 
 ### Template vs. include
 
@@ -38,41 +39,52 @@ few colors:
   - Zen/Firefox CSS: `@import url("zen-theme.css")` defining `--kerzeld-*`
     custom properties.
 
-
 ## Theme generation
 
-Themes are generated with:
+Generate every theme:
 
 ```sh
-nix-shell --run "node src/index.ts pink"
+go run ./cmd/kdcat -all -out out
 ```
 
-Type-check with:
+Generate one theme:
 
 ```sh
-./node_modules/.bin/tsc --noEmit
+go run ./cmd/kdcat -theme pink -out out
 ```
 
 Available colors: `pink`, `yellow`, `orange`, `green`, `lemon`, `red`.
 
 The output is written to `out/<color>/`.
 
-## Applying themes to the nixos flake
+`-icon-theme` controls the `[Icons] Theme=` value in the generated `kdeglobals`
+(default `Gruvbox-Plus-Dark`). The nixos flake passes its `theme.iconTheme`
+option through `mkTheme`.
 
-From the nixos flake repo, run:
+### Manual artifacts
+
+These are not part of the default pre-generated theme output:
 
 ```sh
-./update-themes.sh pink
+go run ./cmd/kdcat -firefox-link pink -out out      # needs xz; writes + prints the link
+go run ./cmd/kdcat -userstyles pink -out out        # downloads catppuccin/userstyles
+go run ./cmd/kdcat -firefox-manifest pink -out out  # writes firefox/manifest.json
 ```
 
-This copies the generated files from `out/pink/` into the nixos flake dotfiles.
+## Applying themes to the nixos flake
+
+The nixos flake consumes this repo as a flake input and links the generated
+theme package from the store; there is no copy step. Use
+`nix flake update kdcat` in the nixos repo after changing
+templates, and run `./scripts/update-palettes.sh` when the palette itself
+changes.
 
 ## Conventions
 
-- Color tokens (e.g. `mSurface`, `mSurfaceVariant`) are mapped in the Mustache templates under `templates/` to Catppuccin shade names (e.g. `base`, `mantle`, `surface0`).
-- HSV theme overrides live in `src/themes.ts` (`baseHSVOverrides` controls per-shade saturation/value).
+- Color tokens (e.g. `mSurface`, `mSurfaceVariant`) are mapped in the templates under `cmd/kdcat/templates/` to Catppuccin shade names (e.g. `base`, `mantle`, `surface0`).
+- HSV theme overrides live in `themes.go` (`baseHSVOverrides` controls per-shade saturation/value).
 - To change which Catppuccin shade a token maps to, edit the relevant template file — do NOT edit generated output in `out/` or in the nixos flake, as those are overwritten on regeneration.
-- Computed theme tokens live in `src/computedView.ts` and are exposed as `{{whiskers.<name>}}` (the `whiskers` view is merged into the render context for every template, despite the name).
+- Computed theme tokens live in `computed.go` and are exposed as `{{whiskers.<name>}}`.
 - `{{colors.<name>.hex}}` has the leading `#` stripped; `{{whiskers.<name>}}` values already include it. Add `#` manually for `colors.*`.
 
 ## Kvantum

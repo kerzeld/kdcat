@@ -1,38 +1,17 @@
 {
 	"lsp": {
-		"eslint": {
-			"enable_lsp_tasks": false
+		"gopls": {
+			"initialization_options": {
+				"gofumpt": true
+			}
 		}
 	},
-	"language_servers": [
-		"oxfmt",
-		"oxlint",
-		"package-version-server",
-		"vtsls",
-		"color-lsp",
-		"json-language-server"
-	],
 	"languages": {
-		"JavaScript": {
-			"formatter": {
-				"language_server": {
-					"name": "oxfmt"
-				}
-			}
-		},
-		"TypeScript": {
-			"formatter": {
-				"language_server": {
-					"name": "oxfmt"
-				}
-			}
+		"Go": {
+			"formatter": "language_server"
 		},
 		"JSON": {
-			"formatter": {
-				"language_server": {
-					"name": "oxfmt"
-				}
-			}
+			"formatter": "language_server"
 		}
 	},
 	"lsp_document_colors": "inlay"
