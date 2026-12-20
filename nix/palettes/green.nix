@@ -16,13 +16,13 @@
 
   red = "#F7898B";
   peach = "#F7B297";
-  yellow = "#F6D38C";
+  yellow = "#F5D7A0";
   green = "#A5DF8B";
   teal = "#6EDCC8";
   sky = "#9FDBFF";
   blue = "#8CB1F6";
   mauve = "#B8A0F2";
-  pink = "#EF9ABB";
+  pink = "#F191B7";
 
   accent = "#A5DF8B";
 
