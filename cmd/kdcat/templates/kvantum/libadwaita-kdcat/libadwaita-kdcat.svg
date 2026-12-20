@@ -1344,7 +1344,7 @@
      id="titlebar-normal"
      d="m 220,395 v 32 h 32 v -32 z"
      fill="#{{colors.mantle.hex}}"
-     style="fill:#{{colors.base.hex}};fill-opacity:1" />
+     style="fill:#{{colors.crust.hex}};fill-opacity:1" />
   <path
      id="header-pressed"
      d="m146 104.88h-6v6h6z"
@@ -3472,7 +3472,7 @@
        id="path1033" />
     <path
        d="m172 921.5h-2l1e-4 -6h2z"
-       fill="#{{colors.base.hex}}"
+       fill="#{{colors.crust.hex}}"
        id="path1035"
        style="fill:#{{colors.text.hex}};opacity:0.1" />
   </g>
@@ -3606,18 +3606,18 @@
   <path
      id="window-normal"
      d="m 380,814 h 30 v 30 h -30 z"
-     style="fill:#{{colors.base.hex}};fill-opacity:1;opacity:1" />
+     style="fill:#{{colors.crust.hex}};fill-opacity:1;opacity:1" />
   <path
      id="window-normal-inactive"
      d="m 412,814 h 30 v 30 h -30 z"
-     style="opacity:1;fill:#{{colors.base.hex}};stroke-width:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};stroke-width:1" />
   <rect
      id="menubar-normal"
      x="307.00311"
      y="360"
      width="20"
      height="20"
-     style="opacity:1;fill:{{whiskers.kv_main_widget_bg}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-left"
      transform="rotate(90)"
@@ -3625,7 +3625,7 @@
      y="-307.00311"
      width="20"
      height="5"
-     style="opacity:1;fill:{{whiskers.kv_main_widget_bg}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-topleft"
      transform="rotate(90)"
@@ -3633,14 +3633,14 @@
      y="-307.00311"
      width="5"
      height="5"
-     style="opacity:1;fill:{{whiskers.kv_main_widget_bg}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-top"
      x="307.00311"
      y="355"
      width="20"
      height="5"
-     style="opacity:1;fill:{{whiskers.kv_main_widget_bg}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-right"
      transform="rotate(90)"
@@ -3648,7 +3648,7 @@
      y="-332.00311"
      width="20"
      height="5"
-     style="opacity:1;fill:{{whiskers.kv_main_widget_bg}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-topright"
      transform="rotate(90)"
@@ -3656,7 +3656,7 @@
      y="-332.00311"
      width="5"
      height="5"
-     style="opacity:1;fill:{{whiskers.kv_main_widget_bg}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
   <g
      id="menubar-normal-bottomleft"
      transform="matrix(1,0,0,0.25,2,225.75)">
@@ -3704,7 +3704,7 @@
      y="-342"
      width="20"
      height="5"
-     style="opacity:1;fill:#{{colors.base.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-topleft"
      transform="rotate(90)"
@@ -3712,14 +3712,14 @@
      y="-342"
      width="5"
      height="5"
-     style="opacity:1;fill:#{{colors.base.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-top"
      x="342"
      y="355"
      width="20"
      height="5"
-     style="opacity:1;fill:#{{colors.base.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-right"
      transform="rotate(90)"
@@ -3727,7 +3727,7 @@
      y="-367"
      width="20"
      height="5"
-     style="opacity:1;fill:#{{colors.base.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-topright"
      transform="rotate(90)"
@@ -3735,7 +3735,7 @@
      y="-367"
      width="5"
      height="5"
-     style="opacity:1;fill:#{{colors.base.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <g
      id="menubar-normal-inactive-bottomleft"
      transform="matrix(1,0,0,0.25,36.997001,225.75001)">
@@ -6301,7 +6301,7 @@
        y="113"
        ry="4" />
     <rect
-       style="fill:#{{colors.base.hex}};fill-opacity:1;stroke:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:3.3;stroke-opacity:1;paint-order:fill markers stroke"
+       style="fill:#{{colors.crust.hex}};fill-opacity:1;stroke:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:3.3;stroke-opacity:1;paint-order:fill markers stroke"
        id="rect5239"
        width="12"
        height="12"
@@ -6321,7 +6321,7 @@
        y="113"
        ry="4" />
     <rect
-       style="fill:#{{colors.base.hex}};fill-opacity:1;stroke:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:3.3;stroke-opacity:1;paint-order:fill markers stroke"
+       style="fill:#{{colors.crust.hex}};fill-opacity:1;stroke:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:3.3;stroke-opacity:1;paint-order:fill markers stroke"
        id="rect5239-7"
        width="12"
        height="12"
@@ -6339,7 +6339,7 @@
        cy="113"
        r="8" />
     <circle
-       style="fill:#{{colors.base.hex}};fill-opacity:1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dashoffset:3.3;paint-order:fill markers stroke"
+       style="fill:#{{colors.crust.hex}};fill-opacity:1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dashoffset:3.3;paint-order:fill markers stroke"
        id="path7917"
        cx="308"
        cy="113"
@@ -6355,7 +6355,7 @@
        cy="113"
        r="8" />
     <circle
-       style="fill:#{{colors.base.hex}};fill-opacity:1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dashoffset:3.3;paint-order:fill markers stroke"
+       style="fill:#{{colors.crust.hex}};fill-opacity:1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dashoffset:3.3;paint-order:fill markers stroke"
        id="path7917-5"
        cx="308"
        cy="113"
@@ -6413,7 +6413,7 @@
        y="126"
        ry="4" />
     <rect
-       style="fill:#{{colors.base.hex}};fill-opacity:1;stroke:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:3.3;stroke-opacity:1;paint-order:fill markers stroke"
+       style="fill:#{{colors.crust.hex}};fill-opacity:1;stroke:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:3.3;stroke-opacity:1;paint-order:fill markers stroke"
        id="rect5239-2"
        width="12"
        height="12"
@@ -6441,7 +6441,7 @@
        y="126"
        ry="4" />
     <rect
-       style="fill:#{{colors.base.hex}};fill-opacity:1;stroke:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:3.3;stroke-opacity:1;paint-order:fill markers stroke"
+       style="fill:#{{colors.crust.hex}};fill-opacity:1;stroke:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:3.3;stroke-opacity:1;paint-order:fill markers stroke"
        id="rect5239-7-5"
        width="12"
        height="12"
@@ -6563,7 +6563,7 @@
        cy="134"
        r="8" />
     <circle
-       style="fill:#{{colors.base.hex}};fill-opacity:1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dashoffset:3.3;paint-order:fill markers stroke"
+       style="fill:#{{colors.crust.hex}};fill-opacity:1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dashoffset:3.3;paint-order:fill markers stroke"
        id="path7917-2"
        cx="287"
        cy="134"
@@ -6587,7 +6587,7 @@
        cy="134"
        r="8" />
     <circle
-       style="fill:#{{colors.base.hex}};fill-opacity:1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dashoffset:3.3;paint-order:fill markers stroke"
+       style="fill:#{{colors.crust.hex}};fill-opacity:1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dashoffset:3.3;paint-order:fill markers stroke"
        id="path7917-5-7"
        cx="287"
        cy="134"
