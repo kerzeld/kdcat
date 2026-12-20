@@ -1339,7 +1339,7 @@
      id="titlebar-focused"
      d="m 220,354 v 32 h 32 v -32 z"
      fill="#{{colors.mantle.hex}}"
-     style="fill:{{whiskers.kv_main_widget_bg}};fill-opacity:1" />
+     style="fill:#{{colors.crust.hex}};fill-opacity:1" />
   <path
      id="titlebar-normal"
      d="m 220,395 v 32 h 32 v -32 z"
@@ -3606,18 +3606,18 @@
   <path
      id="window-normal"
      d="m 380,814 h 30 v 30 h -30 z"
-     style="fill:#{{colors.crust.hex}};fill-opacity:1;opacity:1" />
+     style="fill:#{{colors.mantle.hex}};fill-opacity:1;opacity:1" />
   <path
      id="window-normal-inactive"
      d="m 412,814 h 30 v 30 h -30 z"
-     style="opacity:1;fill:#{{colors.crust.hex}};stroke-width:1" />
+     style="opacity:1;fill:#{{colors.mantle.hex}};stroke-width:1" />
   <rect
      id="menubar-normal"
      x="307.00311"
      y="360"
      width="20"
      height="20"
-     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-left"
      transform="rotate(90)"
@@ -3625,7 +3625,7 @@
      y="-307.00311"
      width="20"
      height="5"
-     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-topleft"
      transform="rotate(90)"
@@ -3633,14 +3633,14 @@
      y="-307.00311"
      width="5"
      height="5"
-     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-top"
      x="307.00311"
      y="355"
      width="20"
      height="5"
-     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-right"
      transform="rotate(90)"
@@ -3648,7 +3648,7 @@
      y="-332.00311"
      width="20"
      height="5"
-     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-topright"
      transform="rotate(90)"
@@ -3656,7 +3656,7 @@
      y="-332.00311"
      width="5"
      height="5"
-     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <g
      id="menubar-normal-bottomleft"
      transform="matrix(1,0,0,0.25,2,225.75)">
@@ -3696,7 +3696,7 @@
      y="360"
      width="20"
      height="20"
-     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-left"
      transform="rotate(90)"
@@ -3704,7 +3704,7 @@
      y="-342"
      width="20"
      height="5"
-     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-topleft"
      transform="rotate(90)"
@@ -3712,14 +3712,14 @@
      y="-342"
      width="5"
      height="5"
-     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-top"
      x="342"
      y="355"
      width="20"
      height="5"
-     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-right"
      transform="rotate(90)"
@@ -3727,7 +3727,7 @@
      y="-367"
      width="20"
      height="5"
-     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-topright"
      transform="rotate(90)"
@@ -3735,7 +3735,7 @@
      y="-367"
      width="5"
      height="5"
-     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
   <g
      id="menubar-normal-inactive-bottomleft"
      transform="matrix(1,0,0,0.25,36.997001,225.75001)">

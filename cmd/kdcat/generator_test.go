@@ -22,13 +22,13 @@ func TestPinkPalette(t *testing.T) {
 	if view.Name != "kdcat-pink" {
 		t.Fatalf("name = %q", view.Name)
 	}
-	if got := view.Colors["accent"].Hex; got != "F191B7" {
+	if got := view.Colors["accent"].Hex; got != "F089AA" {
 		t.Fatalf("accent = %q", got)
 	}
-	if got := view.Whiskers["selection_bg"]; got != "#8C546A" {
+	if got := view.Whiskers["selection_bg"]; got != "#8B4F63" {
 		t.Fatalf("selection_bg = %q", got)
 	}
-	if got := view.Whiskers["selection_bg_disabled"]; got != "#603A49" {
+	if got := view.Whiskers["selection_bg_disabled"]; got != "#603744" {
 		t.Fatalf("selection_bg_disabled = %q", got)
 	}
 }

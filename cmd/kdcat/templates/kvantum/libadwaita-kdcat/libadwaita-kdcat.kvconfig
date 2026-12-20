@@ -76,8 +76,8 @@ menu_blur_radius=0
 tooltip_blur_radius=0
 
 [GeneralColors]
-window.color=#{{colors.crust.hex}}
-base.color=#{{colors.crust.hex}}
+window.color=#{{colors.mantle.hex}}
+base.color=#{{colors.mantle.hex}}
 alt.base.color={{whiskers.kv_alt_base}}
 button.color=#{{colors.mantle.hex}}
 light.color=#{{colors.surface0.hex}}
