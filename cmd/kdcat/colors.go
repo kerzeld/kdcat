@@ -1,33 +1,22 @@
 package main
 
-// Base palette from Catppuccin Mocha. Theme overrides replace the shades in
-// themes.go; everything else stays at these values.
-var mochaColors = map[string]string{
-	"rosewater": "#f5e0dc",
-	"flamingo":  "#f2cdcd",
-	"pink":      "#f5c2e7",
-	"mauve":     "#cba6f7",
-	"red":       "#f38ba8",
-	"maroon":    "#eba0ac",
-	"peach":     "#fab387",
-	"yellow":    "#f9e2af",
-	"green":     "#a6e3a1",
-	"teal":      "#94e2d5",
-	"sky":       "#89dceb",
-	"sapphire":  "#74c7ec",
-	"blue":      "#89b4fa",
-	"lavender":  "#b4befe",
-
-	"text":     "#cdd6f4",
-	"subtext1": "#bac2de",
-	"subtext0": "#a6adc8",
-	"overlay2": "#9399b2",
-	"overlay1": "#7f849c",
-	"overlay0": "#6c7086",
-	"surface2": "#585b70",
-	"surface1": "#45475a",
-	"surface0": "#313244",
-	"base":     "#1e1e2e",
-	"mantle":   "#181825",
-	"crust":    "#11111b",
+// Catppuccin Latte accent colors in normalized OKLCH, sorted by hue and
+// hand-adjusted. Chroma is expressed as a percentage of each color's maximum
+// in-gamut chroma. The neutral shades (crust … text) are generated from the
+// active accent in themes.go.
+var baseColors = map[string]noklch{
+	"red":       {L: 0.67, C: 88, H: 19.809},
+	"maroon":    {L: 0.725, C: 78.46, H: 20.272},
+	"flamingo":  {L: 0.786, C: 61.90, H: 22.867},
+	"rosewater": {L: 0.814, C: 70.05, H: 37.097},
+	"peach":     {L: 0.792, C: 98.80, H: 42.429},
+	"yellow":    {L: 0.82, C: 92.95, H: 67.777},
+	"green":     {L: 0.734, C: 76.14, H: 136.445},
+	"teal":      {L: 0.744, C: 95.73, H: 180.105},
+	"sapphire":  {L: 0.767, C: 94.41, H: 212.889},
+	"sky":       {L: 0.782, C: 99.69, H: 235.382},
+	"blue":      {L: 0.68, C: 92.95, H: 262.087},
+	"lavender":  {L: 0.764, C: 98.10, H: 273.135},
+	"mauve":     {L: 0.678, C: 88.22, H: 297.016},
+	"pink":      {L: 0.7, C: 75, H: 355},
 }

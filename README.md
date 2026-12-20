@@ -1,7 +1,7 @@
 # kdcat
 
 > Originally named `catppuccin-overrides`. The palettes are Catppuccin
-> Mocha-derived; the Kerzeld overrides and the generator are maintained here.
+> Latte-derived; the Kerzeld overrides and the generator are maintained here.
 > Generated theme names use the `kdcat-*` prefix (`kdcat-pink`,
 > `kdcat-pink-glassy`).
 
@@ -29,7 +29,7 @@ go run ./cmd/kdcat -theme pink -out out
 
 Output is written to `out/<theme>/`.
 
-Available themes: `pink`, `yellow`, `orange`, `green`, `lemon`, `red` (`-list` prints them).
+Available themes: `green`, `pink`, `red`, `yellow` (`-list` prints them).
 
 ### Manual artifacts
 
@@ -62,10 +62,12 @@ The link is also printed to stdout.
 
 ## Color spacing
 
-Themes are defined in OKLCH: `theme.Base` is the accent color, and neutral
-shades (`crust` … `text`) are spaced evenly by OKLCH lightness with chroma
-scaled from the base hue. Equal steps therefore look equally far apart, and
-the dark end no longer collapses. Accents stay Catppuccin Mocha values.
+`colors.go` stores the 14 Catppuccin Latte accent colors in normalized OKLCH
+(`noklch`), hand-adjusted; chroma is expressed as a percentage of the maximum
+in-gamut chroma for the lightness and hue. `theme.Accent` selects which one is
+active; `crust` … `text` are generated from it with even OKLCH lightness steps,
+tinted with the accent's hue and per-group normalized chroma (`BaseChroma`,
+`SurfaceChroma`, `OverlayChroma`, `SubtextChroma`, `TextChroma` in `theme_list.go`).
 
 ## Flake outputs
 

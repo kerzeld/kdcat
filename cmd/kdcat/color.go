@@ -90,24 +90,23 @@ func (c Color) Blue() float64  { return c.B }
 
 // Lightness returns OKLCH lightness as a percentage (0..100).
 func (c Color) Lightness() float64 {
-	return c.OKLCH().L * 100
+	return c.NOKLCH().L * 100
 }
 
 // WithLightness returns a copy with the OKLCH lightness replaced (0..100),
-// keeping hue and clamping chroma into gamut so lightness stays exact.
+// keeping the normalized chroma percentage and hue.
 func (c Color) WithLightness(l float64) Color {
-	o := c.OKLCH()
-	L := clamp(l, 0, 100) / 100
-	out := newOKLCH(L, math.Min(o.C, maxChroma(L, o.H)), o.H)
+	o := c.NOKLCH()
+	out := newNOKLCH(clamp(l, 0, 100)/100, o.C, o.H)
 	out.A = c.A
 	return out
 }
 
-// WithSaturationL returns a copy with chroma set to a percentage of the
-// largest in-gamut chroma for its lightness and hue (0..100).
+// WithSaturationL returns a copy with normalized chroma set (0..100),
+// relative to the largest in-gamut chroma for its lightness and hue.
 func (c Color) WithSaturationL(s float64) Color {
-	o := c.OKLCH()
-	out := newOKLCH(o.L, clamp(s, 0, 100)/100*maxChroma(o.L, o.H), o.H)
+	o := c.NOKLCH()
+	out := newNOKLCH(o.L, clamp(s, 0, 100), o.H)
 	out.A = c.A
 	return out
 }

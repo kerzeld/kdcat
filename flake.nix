@@ -76,7 +76,7 @@
 
           palettes = pkgs.runCommand "kdcat-palettes" { nativeBuildInputs = [ binary ]; } ''
             ${binary}/bin/kdcat -all -out out
-            for theme in pink yellow orange lemon red green; do
+            for theme in $(${binary}/bin/kdcat -list); do
               diff -u ${src}/nix/palettes/$theme.nix out/$theme/nix/kerzeld-colors.nix
             done
             touch $out

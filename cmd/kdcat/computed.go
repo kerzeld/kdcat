@@ -142,11 +142,11 @@ func buildComputedView(view themeView) map[string]string {
 	result["kv_input_border_focus"] = accent.Hex()
 	// Accent shades track the accent's OKLCH lightness so the derived deep/soft
 	// tokens keep their previous appearance now that lightness is perceptual.
-	result["kv_accent_soft"] = accent.WithLightness(91 + 40*(accent.OKLCH().L-0.775)).WithSaturationL(60).Hex()
-	result["kv_accent_deep"] = accent.WithLightness(135*accent.OKLCH().L - 48.3).WithSaturationL(99).Hex()
+	result["kv_accent_soft"] = accent.WithLightness(91 + 40*(accent.NOKLCH().L-0.775)).WithSaturationL(60).Hex()
+	result["kv_accent_deep"] = accent.WithLightness(135*accent.NOKLCH().L - 48.3).WithSaturationL(99).Hex()
 	result["kv_warning_bg"] = teal.WithLightness(61.4).WithSaturationL(90).Hex()
 	result["kv_warning_fg"] = teal.WithLightness(28.2).WithSaturationL(81).Hex()
-	result["kv_success_bg"] = peach.WithLightness(70 * peach.OKLCH().L).WithSaturationL(98).Hex()
+	result["kv_success_bg"] = peach.WithLightness(70 * peach.NOKLCH().L).WithSaturationL(98).Hex()
 	result["kv_success_fg"] = peach.WithLightness(15).WithSaturationL(88).Hex()
 	result["kv_focus_inactive"] = base.WithAlpha(0x66 / 255.0).Hexa()
 

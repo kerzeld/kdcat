@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"io/fs"
+	"math"
 	"os"
 	"path/filepath"
 	"strings"
@@ -21,13 +22,13 @@ func TestPinkPalette(t *testing.T) {
 	if view.Name != "kdcat-pink" {
 		t.Fatalf("name = %q", view.Name)
 	}
-	if got := view.Colors["accent"].Hex; got != "F285AA" {
+	if got := view.Colors["accent"].Hex; got != "EA6EA4" {
 		t.Fatalf("accent = %q", got)
 	}
-	if got := view.Whiskers["selection_bg"]; got != "#8C4D63" {
+	if got := view.Whiskers["selection_bg"]; got != "#88405F" {
 		t.Fatalf("selection_bg = %q", got)
 	}
-	if got := view.Whiskers["selection_bg_disabled"]; got != "#613544" {
+	if got := view.Whiskers["selection_bg_disabled"]; got != "#5E2C42" {
 		t.Fatalf("selection_bg_disabled = %q", got)
 	}
 }
@@ -40,11 +41,37 @@ func TestColorMath(t *testing.T) {
 	if got := c.Hex(); got != "#F285AA" {
 		t.Fatalf("round trip = %q", got)
 	}
-	if got := newOKLCH(0.745739, 0.138435, 359.3424).Hex(); got != "#F285AA" {
-		t.Fatalf("oklch = %q", got)
+	if got := newNOKLCH(0.745739, 81.88, 359.3424).Hex(); got != "#F285AA" {
+		t.Fatalf("noklch = %q", got)
 	}
 	if got := Mix(c, Color{A: 1}, 0.58).Hex(); got != "#8C4D63" {
 		t.Fatalf("mix = %q", got)
+	}
+}
+
+func TestNOKLCH(t *testing.T) {
+	for _, tc := range []struct {
+		hex string
+		c   float64
+	}{
+		{"#FF0000", 100},
+		{"#00FF00", 100},
+		{"#0000FF", 100},
+		{"#FFFFFF", 0},
+		{"#000000", 0},
+		{"#808080", 0},
+	} {
+		c, err := parseHex(tc.hex)
+		if err != nil {
+			t.Fatal(err)
+		}
+		o := c.NOKLCH()
+		if math.Abs(o.C-tc.c) > 0.01 {
+			t.Errorf("%s: C = %.2f%%, want %.2f%%", tc.hex, o.C, tc.c)
+		}
+		if got := newNOKLCH(o.L, o.C, o.H).Hex(); got != tc.hex {
+			t.Errorf("%s: round trip = %s", tc.hex, got)
+		}
 	}
 }
 

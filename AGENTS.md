@@ -53,7 +53,7 @@ Generate one theme:
 go run ./cmd/kdcat -theme pink -out out
 ```
 
-Available colors: `pink`, `yellow`, `orange`, `green`, `lemon`, `red`.
+Available themes: `green`, `pink`, `red`, `yellow` (configured in `cmd/kdcat/theme_list.go`).
 
 The output is written to `out/<color>/`.
 
@@ -83,7 +83,7 @@ changes.
 ## Conventions
 
 - Color tokens (e.g. `mSurface`, `mSurfaceVariant`) are mapped in the templates under `cmd/kdcat/templates/` to Catppuccin shade names (e.g. `base`, `mantle`, `surface0`).
-- Theme colors are OKLCH throughout: each theme is an accent `oklch` base, the accent is emitted directly, and `neutralRamp` spreads `crust` … `text` evenly in OKLCH lightness with chroma scaled from the base. All color math, including the computed-view lightness/chroma tweaks, is OKLCH.
+- Theme colors are normalized OKLCH (`noklch`) throughout: chroma is a percentage of the maximum in-gamut chroma for the lightness and hue. Base colors in `colors.go` come from Catppuccin, adjusted by hand; `theme.Accent` selects the active accent, and `neutralRamp` generates `crust` … `text` from it using the theme's per-group normalized chroma (`BaseChroma`, `SurfaceChroma`, `OverlayChroma`, `SubtextChroma`, `TextChroma` in `theme_list.go`). All color math, including the computed-view lightness/chroma tweaks, uses `noklch`.
 - To change which Catppuccin shade a token maps to, edit the relevant template file — do NOT edit generated output in `out/` or in the nixos flake, as those are overwritten on regeneration.
 - Computed theme tokens live in `computed.go` and are exposed as `{{whiskers.<name>}}`.
 - `{{colors.<name>.hex}}` has the leading `#` stripped; `{{whiskers.<name>}}` values already include it. Add `#` manually for `colors.*`.

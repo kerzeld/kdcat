@@ -34,13 +34,24 @@ func toColorValue(hex string) (colorValue, error) {
 }
 
 func buildThemeView(t theme) (themeView, error) {
-	colors := make(map[string]string, len(mochaColors))
-	for k, v := range mochaColors {
-		colors[k] = v
+	colors := make(map[string]string, len(baseColors))
+	for k, v := range baseColors {
+		colors[k] = newNOKLCH(v.L, v.C, v.H).Hex()
 	}
 
-	colors[t.Accent] = newOKLCH(t.Base.L, t.Base.C, t.Base.H).Hex()
-	for key, hex := range neutralRamp(t.Base) {
+	accents := buildAccents()
+	for name, hex := range accents {
+		colors[name] = hex
+	}
+	accentHex, ok := accents[t.Accent]
+	if !ok {
+		return themeView{}, fmt.Errorf("unknown accent %q", t.Accent)
+	}
+	accentColor, err := parseHex(accentHex)
+	if err != nil {
+		return themeView{}, err
+	}
+	for key, hex := range neutralRamp(accentColor.NOKLCH(), t) {
 		colors[key] = hex
 	}
 
