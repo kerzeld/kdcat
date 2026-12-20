@@ -17,11 +17,11 @@
   red = "#F47A78";
   peach = "#F4A67C";
   yellow = "#F5D7A0";
-  green = "#9AD182";
-  teal = "#6EDCC8";
-  sky = "#A0DAFE";
-  blue = "#7BB4F3";
-  mauve = "#B298EE";
+  green = "#90D482";
+  teal = "#6BD4C5";
+  sky = "#B2DFFE";
+  blue = "#7291E9";
+  mauve = "#AD8AED";
   pink = "#F089AA";
 
   accent = "#F47A78";
