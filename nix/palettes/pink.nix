@@ -20,7 +20,7 @@
   green = "#A5DF8B";
   teal = "#6EDCC8";
   sky = "#A0DAFE";
-  blue = "#8DB1F3";
+  blue = "#7EB5F4";
   mauve = "#C0ADF1";
   pink = "#F191B7";
 
