@@ -3696,7 +3696,7 @@
      y="360"
      width="20"
      height="20"
-     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-left"
      transform="rotate(90)"
@@ -3704,7 +3704,7 @@
      y="-342"
      width="20"
      height="5"
-     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-topleft"
      transform="rotate(90)"
@@ -3712,14 +3712,14 @@
      y="-342"
      width="5"
      height="5"
-     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-top"
      x="342"
      y="355"
      width="20"
      height="5"
-     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-right"
      transform="rotate(90)"
@@ -3727,7 +3727,7 @@
      y="-367"
      width="20"
      height="5"
-     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
   <rect
      id="menubar-normal-inactive-topright"
      transform="rotate(90)"
@@ -3735,7 +3735,7 @@
      y="-367"
      width="5"
      height="5"
-     style="opacity:1;fill:#{{colors.crust.hex}};fill-opacity:1" />
+     style="opacity:1;fill:#{{colors.mantle.hex}};fill-opacity:1" />
   <g
      id="menubar-normal-inactive-bottomleft"
      transform="matrix(1,0,0,0.25,36.997001,225.75001)">
