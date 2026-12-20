@@ -14,15 +14,15 @@
   subtext1 = "#CFCAC1";
   text = "#E8DDC8";
 
-  red = "#F4807D";
+  red = "#F47A78";
   peach = "#F4A67C";
   yellow = "#F5D7A0";
-  green = "#A5DF8B";
+  green = "#9AD182";
   teal = "#6EDCC8";
   sky = "#A0DAFE";
-  blue = "#7EB5F4";
-  mauve = "#C0ADF1";
-  pink = "#F191B7";
+  blue = "#7BB4F3";
+  mauve = "#B298EE";
+  pink = "#F089AA";
 
   accent = "#F5D7A0";
 

@@ -14,23 +14,23 @@
   subtext1 = "#C7CDC5";
   text = "#D7E2D3";
 
-  red = "#F4807D";
+  red = "#F47A78";
   peach = "#F4A67C";
   yellow = "#F5D7A0";
-  green = "#A5DF8B";
+  green = "#9AD182";
   teal = "#6EDCC8";
   sky = "#A0DAFE";
-  blue = "#7EB5F4";
-  mauve = "#C0ADF1";
-  pink = "#F191B7";
+  blue = "#7BB4F3";
+  mauve = "#B298EE";
+  pink = "#F089AA";
 
-  accent = "#A5DF8B";
+  accent = "#9AD182";
 
   # Text selection. `selectionBackground` and `selectionBackgroundDisabled`
   # must differ (Firefox inverts the disabled one when they are equal — see
   # EnsureDifferentColors in layout/generic/nsTextPaintStyle.cpp); the disabled
   # one is the darker of the two.
   selectionForeground = "#ffffff";
-  selectionBackground = "#608151";
-  selectionBackgroundDisabled = "#425938";
+  selectionBackground = "#59794B";
+  selectionBackgroundDisabled = "#3E5434";
 }
