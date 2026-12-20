@@ -1,36 +1,36 @@
 # Generated from kdcat — do not edit directly.
 # Kerzeld palette (kdcat-red), for use in Nix modules.
 {
-  crust = "#2D2727";
-  mantle = "#3C3535";
-  base = "#4C4343";
-  surface0 = "#5D5252";
-  surface1 = "#6E6161";
-  surface2 = "#7F7171";
-  overlay0 = "#918181";
-  overlay1 = "#A19392";
-  overlay2 = "#B0A5A4";
-  subtext0 = "#C0B7B7";
-  subtext1 = "#D0CACA";
+  crust = "#252020";
+  mantle = "#352E2E";
+  base = "#453D3D";
+  surface0 = "#564C4C";
+  surface1 = "#685C5C";
+  surface2 = "#7A6C6C";
+  overlay0 = "#8D7D7D";
+  overlay1 = "#9E8F8F";
+  overlay2 = "#AEA2A2";
+  subtext0 = "#BEB5B5";
+  subtext1 = "#CFC9C9";
   text = "#EADAD9";
 
-  red = "#F56C72";
-  peach = "#FEAF8F";
-  yellow = "#FCC181";
-  green = "#82D557";
-  teal = "#25D1B9";
-  sky = "#75CDFF";
-  blue = "#70A0F9";
-  mauve = "#AC8AF4";
-  pink = "#EC7FAC";
+  red = "#F7898B";
+  peach = "#F7B297";
+  yellow = "#F6D38C";
+  green = "#A5DF8B";
+  teal = "#6EDCC8";
+  sky = "#9FDBFF";
+  blue = "#8CB1F6";
+  mauve = "#B8A0F2";
+  pink = "#EF9ABB";
 
-  accent = "#F56C72";
+  accent = "#F7898B";
 
   # Text selection. `selectionBackground` and `selectionBackgroundDisabled`
   # must differ (Firefox inverts the disabled one when they are equal — see
   # EnsureDifferentColors in layout/generic/nsTextPaintStyle.cpp); the disabled
   # one is the darker of the two.
   selectionForeground = "#ffffff";
-  selectionBackground = "#8E3F42";
-  selectionBackgroundDisabled = "#622B2E";
+  selectionBackground = "#8F4F51";
+  selectionBackgroundDisabled = "#633738";
 }

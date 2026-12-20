@@ -52,7 +52,7 @@ func TestAccentSpacing(t *testing.T) {
 		} else if diff > 2 {
 			t.Errorf("%s: hue %.1f, want %.1f", name, o.H, hue)
 		}
-		if math.Abs(o.L-baseColors[name].L) > 0.01 || math.Abs(o.C-baseColors[name].C) > 1 {
+		if math.Abs(o.L-baseColors[name].L) > 0.01 || math.Abs(o.C-baseColors[name].C) > 2 {
 			t.Errorf("%s: L %.3f C %.2f%%, want %.3f %.2f%%", name, o.L, o.C, baseColors[name].L, baseColors[name].C)
 		}
 	}

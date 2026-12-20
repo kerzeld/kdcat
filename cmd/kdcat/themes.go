@@ -16,7 +16,7 @@ var neutralSteps = []string{
 }
 
 const (
-	neutralLo = 0.28
+	neutralLo = 0.25
 	neutralHi = 0.90
 )
 
