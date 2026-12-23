@@ -14,10 +14,10 @@
   subtext1 = "#CFCAC1";
   text = "#E8DDC8";
 
-  red = "#F47A78";
-  peach = "#F4A67C";
+  red = "#F66865";
+  peach = "#F7A579";
   yellow = "#F5D7A0";
-  green = "#90D482";
+  green = "#8AD67B";
   teal = "#6BD4C5";
   sky = "#B2DFFE";
   blue = "#7291E9";
